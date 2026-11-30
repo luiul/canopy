@@ -28,7 +28,7 @@ func TestColumnOrderKeepsLocationBeforeModelAndResources(t *testing.T) {
 		t.Fatalf("column order = %v, want %v", titles, want)
 	}
 	e := entry(54321, ancestry.VSCode, "working")
-	e.Kind, e.ModelName, e.ModelProvider = "pig", "GPT-6.1 Sol (US)", "amazon-bedrock"
+	e.Kind, e.ModelName, e.ModelProvider = "pig", "GPT-6.1 Sol", "ai-model-router"
 	e.Branch = "main"
 	m.applyEntries([]registry.RegistryEntry{e})
 	row := m.table.Rows()[0]
@@ -67,7 +67,7 @@ func TestModelWidthFitsReportedLabelsAtNormalTerminalWidths(t *testing.T) {
 	for _, width := range []int{160, 180, 240} {
 		for _, model := range []struct{ name, provider string }{
 			{"GPT-6.1 Sol", "ai-model-router"},
-			{"GPT-6.1 Sol (US)", "amazon-bedrock"},
+			{"Gemini 4 Argon", "google-vertex"},
 			{"模型模型模型模型模型模型模型模型", "provider"},
 		} {
 			t.Run(fmt.Sprintf("%d/%s", width, model.name), func(t *testing.T) {
@@ -96,7 +96,7 @@ func TestModelWidthFitsReportedLabelsAtNormalTerminalWidths(t *testing.T) {
 			m.width, m.height = width, 35
 			e := entry(54321, ancestry.VSCode, "working")
 			e.Cwd = m.home + "/" + strings.Repeat("long-path/", 20)
-			e.ModelName, e.ModelProvider = "GPT-6.1 Sol (US)", "amazon-bedrock"
+			e.ModelName, e.ModelProvider = "GPT-6.1 Sol", "ai-model-router"
 			m.applyEntries([]registry.RegistryEntry{e})
 			if got := layoutWidth(m.table.Columns()); got != width {
 				t.Fatalf("table width = %d, want %d", got, width)

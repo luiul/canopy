@@ -56,7 +56,7 @@ canopy — agent sessions on this machine
 5 sessions: 1 blocked · 1 error · 1 done · 1 working · 1 idle
 
 State      Since   Kind    Surface   Location                                  Branch             TTY      Model                               CPU   RAM    Uptime   PID
-blocked    40s     pi      VS Code   ~/projects/personal/canopy                 main               ttys017  GPT-6.1 Sol (US) [amazon-bedrock]    0%    278M   1h       86872
+blocked    40s     pi      VS Code   ~/projects/personal/canopy                 main               ttys017  GPT-6.1 Sol [ai-model-router]       0%    278M   1h       86872
  ↳ Allow Bash: rm -rf node_modules?
 error      3m      pi      VS Code   …speed-up-ci/global-ops                    global-ops         ttys009  —                                   0%    140M   2h30m    9514
  ↳ Rate limit exceeded: too many requests, please retry in 30 seconds
